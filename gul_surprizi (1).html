@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sürpriz 🌹</title>
+  <style>
+    :root{
+      --bg:#0a1020;
+      --roseMain:#e11d48; /* canlı pembe-kırmızı */
+      --roseLight:#ff7aa2; /* parıltı */
+      --roseDark:#8a0f2f; /* gölge */
+      --stem:#0d8a3d;
+      --leaf:#19c061;
+      --heart:#ff2d55;
+      --text:#e6edf6;
+      --muted:#93a0b6;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;display:grid;place-items:center;height:100%;
+      background:radial-gradient(1200px 800px at 50% -10%,#15213a,transparent), radial-gradient(900px 600px at 50% 120%,#070c18,transparent), var(--bg);
+      color:var(--text);font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial;
+      overflow:hidden;
+    }
+    .stage{position:relative;width:min(560px,95vw);aspect-ratio:1/1;border-radius:28px;background:linear-gradient(180deg,#0e172b,#0a1122);box-shadow:0 24px 90px rgba(0,0,0,.6), inset 0 0 50px #081129;display:grid;place-items:center;isolation:isolate}
+
+    /* ROSE BUTTON (daha gerçekçi, uzun saplı) */
+    .roseBtn{position:relative;cursor:pointer;border:none;background:transparent;padding:0;filter:drop-shadow(0 8px 30px rgba(225,29,72,.28));transition:transform .15s ease}
+    .roseBtn:active{transform:scale(.98)}
+    /* click sonrası sahneden firlat */
+    .roseBtn.fly{animation:flyOut .8s cubic-bezier(.2,.8,.2,1) forwards}
+    @keyframes flyOut{0%{transform:translate3d(0,0,0) scale(1) rotate(0)}40%{transform:translate3d(0,-20px,0) scale(.98) rotate(-2deg)}100%{transform:translate3d(0,-120vh,0) scale(.9) rotate(8deg); opacity:0}}
+    .rose-svg{width:min(400px,86vw);height:auto;display:block}
+
+    .hint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-size:14px;color:var(--muted)}
+
+    /* HEART & FX */
+    .heartWrap{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+    .heart{position:relative;width:min(230px,42vw);opacity:0;transform:scale(.7);transition:transform .6s cubic-bezier(.2,.9,.2,1.1), opacity .6s ease;filter:drop-shadow(0 0 22px rgba(255,45,85,.45));z-index:2}
+    .chroma{position:absolute;inset:0;mix-blend-mode:screen;opacity:0;filter:blur(6px)}
+    .chroma::before,.chroma::after{content:"";position:absolute;inset:42% 22%;border-radius:50%;background:conic-gradient(from 0deg,#ff2d55,#a78bfa,#22d3ee,#34d399,#f472b6,#ff2d55)}
+    .chroma::after{inset:46% 26%;filter:blur(12px)}
+    .ring{position:absolute;border:2px solid rgba(255,255,255,.65);border-radius:50%;opacity:0;left:50%;top:50%;transform:translate(-50%,-50%) scale(.2)}
+
+    /* MESSAGE */
+    .msg{position:absolute;bottom:10%;left:50%;transform:translate(-50%,24px);opacity:0;font-size:clamp(22px,5vw,38px);font-weight:800;text-align:center;text-shadow:0 0 16px rgba(167,139,250,.45),0 0 4px rgba(255,255,255,.2)}
+
+    /* STATES */
+    .stage.shake{animation:shake .55s ease both}
+    .stage.active .heart{opacity:1;transform:scale(1)}
+    .stage.active .chroma{opacity:1;animation:chromapulse 900ms ease both}
+    .stage.active .ring.r1{animation:burst 900ms ease-out both}
+    .stage.active .ring.r2{animation:burst 1200ms ease-out .06s both}
+    .stage.active .heartWrap{pointer-events:auto}
+
+    .stage.done .heart{transform:translateY(60px) scale(.5) rotate(-6deg);opacity:.25;filter:blur(1px) drop-shadow(0 0 6px rgba(255,45,85,.25));}
+    .stage.done .heartWrap{pointer-events:none}
+    .stage.done .msg{animation:fadeUp .8s ease .05s both}
+
+    @keyframes shake{0%{transform:translate3d(0,0,0)}20%{transform:translate3d(-8px,0,0) rotate(-.7deg)}40%{transform:translate3d(8px,0,0) rotate(.7deg)}60%{transform:translate3d(-5px,0,0) rotate(-.4deg)}80%{transform:translate3d(5px,0,0) rotate(.4deg)}100%{transform:translate3d(0,0,0)}}
+    @keyframes chromapulse{0%{opacity:0;transform:scale(.6)}35%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+    @keyframes burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.35)}}
+    @keyframes fadeUp{from{opacity:0;transform:translate(-50%,26px)}to{opacity:1;transform:translate(-50%,0)}}
+
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <!-- DAHA GERÇEKÇİ GÜL: çok katmanlı taç yaprak + UZUN SAP + yapraklar -->
+    <button class="roseBtn" id="rose" aria-label="Gül – tıkla">
+      <svg class="rose-svg" viewBox="0 0 340 520" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="gloss" cx="50%" cy="35%" r="60%">
+            <stop offset="0%" stop-color="#ffd1dc" />
+            <stop offset="55%" stop-color="var(--roseLight)" />
+            <stop offset="100%" stop-color="var(--roseMain)" />
+          </radialGradient>
+        </defs>
+        <!-- Outer petals -->
+        <g transform="translate(170,140)">
+          <path fill="var(--roseMain)" d="M-95,10 C-120,-60,120,-60,95,10 C80,45,-80,45,-95,10z"/>
+          <ellipse fill="var(--roseMain)" rx="85" ry="55" transform="rotate(25) translate(10,-5)"/>
+          <ellipse fill="var(--roseMain)" rx="85" ry="55" transform="rotate(-25) translate(-10,-5)"/>
+          <!-- Inner petals / bloom -->
+          <ellipse fill="url(#gloss)" rx="65" ry="45" transform="translate(0,-6)"/>
+          <path fill="var(--roseDark)" d="M -28 -8 C -40 -34, 40 -34, 28 -8 C 18 10, -18 10, -28 -8 Z"/>
+        </g>
+        <!-- LONG STEM -->
+        <rect fill="var(--stem)" x="164" y="180" width="12" height="280" rx="6"/>
+        <!-- Leaves (left & right) -->
+        <path fill="var(--leaf)" d="M176 230 C 250 210, 280 260, 210 270 C 230 250, 220 240, 176 230 Z"/>
+        <path fill="var(--leaf)" d="M164 300 C 70 280, 50 350, 130 355 C 105 330, 125 318, 164 300 Z"/>
+        <!-- Small thorns -->
+        <path fill="var(--stem)" d="M170 260 l10 14 l-12 -6 z"/>
+        <path fill="var(--stem)" d="M170 320 l10 14 l-12 -6 z"/>
+      </svg>
+      <span class="sr-only">Güle tıkla</span>
+    </button>
+
+    <!-- HEART & FX -->
+    <div class="heartWrap" id="heartWrap">
+      <svg class="heart" id="heart" viewBox="0 0 512 512" role="button" aria-label="Kalp">
+        <defs>
+          <linearGradient id="hg" x1="0" x2="1">
+            <stop offset="0" stop-color="#ffd1dc"/>
+            <stop offset="1" stop-color="var(--heart)"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#hg)" d="M471.7 73.7c-54.5-46.4-136-38.3-186.6 13.4L256 116.6l-29.1-29.5C176.3 35.3 94.8 27.3 40.3 73.7c-62.3 53.1-66.1 149.8-8.5 207.5l194.5 197c16.6 16.8 43.6 16.8 60.2 0l194.5-197c57.7-57.7 53.8-154.4-8.7-207.5z"/>
+      </svg>
+      <div class="chroma"></div>
+      <div class="ring r1" style="width:300px;height:300px"></div>
+      <div class="ring r2" style="width:440px;height:440px"></div>
+    </div>
+
+    <div class="msg" id="msg">❤️ Seni Çok Seviyorum ❤️</div>
+    <div class="hint" id="hint">Güle tıkla</div>
+  </div>
+
+  <script>
+    const stage = document.getElementById('stage');
+    const rose = document.getElementById('rose');
+    const heart = document.getElementById('heart');
+    const heartWrap = document.getElementById('heartWrap');
+    const msg = document.getElementById('msg');
+    const hint = document.getElementById('hint');
+
+    function retrigger(el, cls){ el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+
+    // 1) Gül -> shake + nitro + ring + kalp görünür
+    rose.addEventListener('click', () => {
+      retrigger(stage,'shake');
+      stage.classList.add('active');
+      hint.textContent = 'Kalbe tıkla';
+      // gülden tek seferlik "fırlama" animasyonu ve sahneden kaldırma
+      rose.classList.add('fly');
+      setTimeout(()=>{ rose.style.display='none'; }, 780);
+    });
+
+    // 2) Kalp -> kalp arka plana gider + yazı çıkar
+    heart.addEventListener('click', () => {
+      stage.classList.add('done');
+      heart.style.pointerEvents = 'none';       // kalbe tekrar tıklanmasın
+      heartWrap.style.pointerEvents = 'none';   // üst katman artık engellemesin
+    }, { once:true });
+
+    // Güvenlik: klavye ile erişilebilirlik
+    document.addEventListener('keydown', (e)=>{
+      if(e.key==='Enter' || e.key===' '){
+        if(!stage.classList.contains('active')){ rose.click(); }
+        else if(!stage.classList.contains('done')){ heart.click(); }
+      }
+    });
+  </script>
+</body>
+</html>
